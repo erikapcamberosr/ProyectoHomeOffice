@@ -3,10 +3,10 @@ from flask import Flask, jsonify, render_template
 from flask_cors import CORS
 
 app = Flask(__name__)
-#CORS(app)                       
+CORS(app)                       
 
-#@app.route('/api/bienvenida', methods=['GET'])
-@app.route('/')
+@app.route('/api/bienvenida', methods=['GET'])
+
 def home():
     return render_template('index.html')
     #return jsonify({
@@ -17,4 +17,3 @@ def home():
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=False) 
-u
